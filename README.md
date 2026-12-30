@@ -1,6 +1,6 @@
 # Next.js Starter Kit
 
-Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**, **TypeScript (`strict`)**, **Tailwind CSS v4**, **shadcn/ui**, **dark mode**, dan **Biome** — dikelola dengan **Bun**.
+Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**, **TypeScript (`strict`)**, **Tailwind CSS v4**, **shadcn/ui**, **dark mode**, dan **Biome** dikelola dengan **Bun**.
 
 ## Fitur v1
 
@@ -21,12 +21,21 @@ Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**,
 
 ### Langkah Setup
 
-1. Gunakan repo ini lewat tombol **Use this template** di GitHub, atau clone:
+1. Klik tombol **Use this template** di GitHub untuk membuat repository baru milikmu sendiri, lalu clone **repo hasil template** tersebut:
 
    ```bash
-   git clone https://github.com/<USERNAME>/<NAMA-REPO>.git
-   cd <NAMA-REPO>
+   git clone https://github.com/<USERNAME>/<NAMA-REPO-BARU>.git
+   cd <NAMA-REPO-BARU>
    ```
+
+   > **Jika clone repo template secara langsung**, hapus koneksi ke repo template agar tidak ikut tersambung ke `origin` lama:
+   >
+   > ```bash
+   > rm -rf .git
+   > git init -b main
+   > ```
+   >
+   > _(Di Windows PowerShell, gunakan `Remove-Item -Recurse -Force .git`.)_
 
 2. Install dependensi:
 
@@ -44,15 +53,15 @@ Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**,
 
 ## Script yang Tersedia
 
-| Command | Fungsi |
-| --- | --- |
-| `bun run dev` | Menjalankan dev server Next.js |
-| `bun run build` | Build production |
-| `bun run start` | Menjalankan hasil build production |
-| `bun run lint` | Menjalankan Biome check (lint + format + import sorting) |
-| `bun run check:write` | Memperbaiki issue Biome yang dapat difix otomatis |
-| `bun run format` | Memformat kode dengan Biome |
-| `bun run typecheck` | Menjalankan pengecekan tipe TypeScript (`tsc --noEmit`) |
+| Command               | Fungsi                                                   |
+| --------------------- | -------------------------------------------------------- |
+| `bun run dev`         | Menjalankan dev server Next.js                           |
+| `bun run build`       | Build production                                         |
+| `bun run start`       | Menjalankan hasil build production                       |
+| `bun run lint`        | Menjalankan Biome check (lint + format + import sorting) |
+| `bun run check:write` | Memperbaiki issue Biome yang dapat difix otomatis        |
+| `bun run format`      | Memformat kode dengan Biome                              |
+| `bun run typecheck`   | Menjalankan pengecekan tipe TypeScript (`tsc --noEmit`)  |
 
 ## Struktur Folder
 
