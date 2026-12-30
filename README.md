@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Starter Kit
 
-## Getting Started
+Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**, **TypeScript (`strict`)**, **Tailwind CSS v4**, **shadcn/ui**, **dark mode**, dan **Biome** — dikelola dengan **Bun**.
 
-First, run the development server:
+## Fitur v1
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Stack**: Next.js 16 (App Router, Cache Components, Partial Prefetching), React 19 (React Compiler), TypeScript `strict`, Bun.
+- **Tooling**: Biome (lint, format, organize imports) dan `tsc --noEmit` untuk typecheck.
+- **Design System**: Token warna, font (`Geist`), dan radius terpusat di `src/styles/tokens.css`, plus dark mode (`next-themes`).
+- **Komponen UI (shadcn/ui)**: `button`, `input`, `dialog`, `table`, `sonner`, `card`, `dropdown-menu`, dan `sheet`.
+- **Komponen Utilitas**: `Typography` (`src/components/typography.tsx`) dan `NextImage` (`src/components/next-image.tsx`).
+- **Layout & Halaman Sistem**: `Navbar`, `Footer`, `Sidebar` responsif, `ThemeToggle`, `loading.tsx`, `error.tsx`, `global-error.tsx`, dan `not-found.tsx`.
+- **Security Headers**: Konfigurasi header keamanan dasar di `next.config.ts`.
+- **Sandbox**: Route `/sandbox` untuk memeriksa semua token, typography, dan komponen di mode terang/gelap serta layar ponsel/desktop.
+
+## Mulai Cepat (< 10 Menit)
+
+### Prasyarat
+
+- [Bun](https://bun.sh) `>= 1.3.0` (sudah termasuk runtime dan package manager).
+
+### Langkah Setup
+
+1. Gunakan repo ini lewat tombol **Use this template** di GitHub, atau clone:
+
+   ```bash
+   git clone https://github.com/<USERNAME>/<NAMA-REPO>.git
+   cd <NAMA-REPO>
+   ```
+
+2. Install dependensi:
+
+   ```bash
+   bun install
+   ```
+
+3. Jalankan dev server:
+
+   ```bash
+   bun run dev
+   ```
+
+4. Buka [http://localhost:3000](http://localhost:3000) di browser, lalu cek [http://localhost:3000/sandbox](http://localhost:3000/sandbox) untuk preview komponen dan toggle light/dark mode.
+
+## Script yang Tersedia
+
+| Command | Fungsi |
+| --- | --- |
+| `bun run dev` | Menjalankan dev server Next.js |
+| `bun run build` | Build production |
+| `bun run start` | Menjalankan hasil build production |
+| `bun run lint` | Menjalankan Biome check (lint + format + import sorting) |
+| `bun run check:write` | Memperbaiki issue Biome yang dapat difix otomatis |
+| `bun run format` | Memformat kode dengan Biome |
+| `bun run typecheck` | Menjalankan pengecekan tipe TypeScript (`tsc --noEmit`) |
+
+## Struktur Folder
+
+```text
+docs/                  # PRD dan dokumentasi internal repo
+src/
+  app/
+    sandbox/           # Preview token, typography, layout, dan komponen UI
+    error.tsx          # Error boundary level route
+    global-error.tsx   # Error boundary level root
+    layout.tsx         # Root layout (Navbar, Footer, Providers)
+    loading.tsx        # Loading fallback global
+    not-found.tsx      # Halaman 404
+    page.tsx           # Halaman utama
+    providers.tsx      # ThemeProvider (next-themes) + Toaster (sonner)
+  components/
+    layout/            # Navbar, Sidebar (ringan), Footer, ThemeToggle
+    ui/                # Komponen shadcn/ui
+    next-image.tsx     # Wrapper next/image dengan opsi skeleton
+    typography.tsx     # Komponen typography dengan skala responsif
+  lib/
+    utils.ts           # Utilitas cn()
+  styles/
+    tokens.css         # Token warna, font, radius (light & dark)
+    globals.css        # Import Tailwind v4, tw-animate-css, tokens, base styles
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Kustomisasi Tema
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua token warna, radius, dan variabel light/dark berada di satu file: `src/styles/tokens.css`. Ubah nilai variabel di `:root` dan `.dark` untuk mengganti tema di seluruh aplikasi.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Menambah Komponen shadcn/ui
 
-## Learn More
+Konfigurasi sudah tersedia di `components.json`. Untuk menambah komponen baru:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+bunx shadcn@latest add <nama-komponen>
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Folder `src/components/ui` sudah dikecualikan dari Biome di `biome.json` agar komponen hasil generate tidak memicu warning.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Konvensi Singkat
 
-## Deploy on Vercel
+- Gunakan path alias `@/*` untuk import dari `src/`.
+- Pakai `cn()` dari `@/lib/utils` untuk menggabungkan class Tailwind.
+- Hindari `console.log` di kode production (rule `noConsole: "warn"` di Biome).
+- Jalankan `bun run lint`, `bun run typecheck`, dan `bun run build` sebelum membuat Pull Request.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Rencana v1.1
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Contoh form dengan React Hook Form dan Zod.
+- Fetch wrapper (dan TanStack Query bila dibutuhkan).
+- `.env.example` dengan validasi Zod.
+- Husky, lint-staged, commitlint, dan GitHub Actions CI.
+
+## Lisensi
+
+Proyek ini menggunakan lisensi [MIT](LICENSE).
