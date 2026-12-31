@@ -1,8 +1,12 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
-  NEXT_PUBLIC_API_URL: z.url().default("http://localhost:8080/api"),
+  NEXT_PUBLIC_SITE_URL: z
+    .url({ protocol: /^https?$/ })
+    .default("http://localhost:3000"),
+  NEXT_PUBLIC_API_URL: z
+    .url({ protocol: /^https?$/ })
+    .default("http://localhost:8080/api"),
 });
 
 export const env = envSchema.parse({
