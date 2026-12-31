@@ -5,13 +5,14 @@ Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**,
 ## Fitur v1
 
 - **Stack**: Next.js 16 (App Router, Cache Components, Partial Prefetching), React 19 (React Compiler), TypeScript `strict`, Bun.
-- **Tooling**: Biome (lint, format, organize imports) dan `tsc --noEmit` untuk typecheck.
+- **Tooling & DX**: Biome (lint, format, organize imports), `tsc --noEmit` untuk typecheck, dan konfigurasi `.vscode/` siap pakai.
 - **Design System**: Token warna, font (`Geist`), dan radius terpusat di `src/styles/tokens.css`, plus dark mode (`next-themes`).
-- **Komponen UI (shadcn/ui)**: `button`, `input`, `dialog`, `table`, `sonner`, `card`, `dropdown-menu`, dan `sheet`.
-- **Komponen Utilitas**: `Typography` (`src/components/typography.tsx`) dan `NextImage` (`src/components/next-image.tsx`).
-- **Layout & Halaman Sistem**: `Navbar`, `Footer`, `Sidebar` responsif, `ThemeToggle`, `loading.tsx`, `error.tsx`, `global-error.tsx`, dan `not-found.tsx`.
+- **Komponen UI (shadcn/ui)**: `button`, `input`, `dialog`, `table`, `sonner`, `card`, `dropdown-menu`, `sheet`, dan `skeleton`.
+- **DataTable**: Komponen tabel reusable berbasis **TanStack Table v9** (`search` debounce, `sorting`, `rows per page`, `pagination`, loading skeleton, dan empty state) dengan fitur *tree-shakeable* di `src/components/table/features.ts`.
+- **Komponen Utilitas & Hook**: `Typography` (`src/components/typography.tsx`), `NextImage` (`src/components/next-image.tsx`), dan `useIsMobile` (`src/hooks/use-mobile.ts`).
+- **Layout, SEO & Sistem**: `Navbar`, `Footer`, `Sidebar` responsif, `ThemeToggle`, `siteConfig` (`src/lib/site.ts`), `robots.ts`, `sitemap.ts`, `GET /api/health`, `loading.tsx`, `error.tsx`, `global-error.tsx`, dan `not-found.tsx`.
 - **Security Headers**: Konfigurasi header keamanan dasar di `next.config.ts`.
-- **Sandbox**: Route `/sandbox` untuk memeriksa semua token, typography, dan komponen di mode terang/gelap serta layar ponsel/desktop.
+- **Sandbox**: Route `/sandbox` untuk memeriksa semua token, typography, `DataTable`, dan komponen UI di mode terang/gelap serta layar ponsel/desktop.
 
 ## Mulai Cepat (< 10 Menit)
 
@@ -66,32 +67,41 @@ Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**,
 ## Struktur Folder
 
 ```text
+.vscode/               # Rekomendasi ekstensi & auto-format Biome
 docs/                  # PRD dan dokumentasi internal repo
 src/
   app/
-    sandbox/           # Preview token, typography, layout, dan komponen UI
+    api/health/        # Healthcheck endpoint (GET /api/health)
+    sandbox/           # Preview token, typography, DataTable, dan komponen UI
     error.tsx          # Error boundary level route
     global-error.tsx   # Error boundary level root
-    layout.tsx         # Root layout (Navbar, Footer, Providers)
+    layout.tsx         # Root layout (Navbar, Footer, Providers, metadata)
     loading.tsx        # Loading fallback global
     not-found.tsx      # Halaman 404
     page.tsx           # Halaman utama
     providers.tsx      # ThemeProvider (next-themes) + Toaster (sonner)
+    robots.ts          # Generator /robots.txt
+    sitemap.ts         # Generator /sitemap.xml
   components/
     layout/            # Navbar, Sidebar (ringan), Footer, ThemeToggle
+    table/             # DataTable (TanStack Table v9), features, pagination
     ui/                # Komponen shadcn/ui
     next-image.tsx     # Wrapper next/image dengan opsi skeleton
     typography.tsx     # Komponen typography dengan skala responsif
+  hooks/
+    use-mobile.ts      # Hook deteksi breakpoint mobile (768px)
   lib/
+    site.ts            # Konfigurasi nama, deskripsi, URL, dan link situs
     utils.ts           # Utilitas cn()
   styles/
     tokens.css         # Token warna, font, radius (light & dark)
     globals.css        # Import Tailwind v4, tw-animate-css, tokens, base styles
 ```
 
-## Kustomisasi Tema
+## Kustomisasi Situs & Tema
 
-Semua token warna, radius, dan variabel light/dark berada di satu file: `src/styles/tokens.css`. Ubah nilai variabel di `:root` dan `.dark` untuk mengganti tema di seluruh aplikasi.
+- **Branding & SEO**: Ubah `src/lib/site.ts` (nama, deskripsi, URL, dan link). Perubahan otomatis terpakai di `layout.tsx` (metadata/OpenGraph/Twitter), `Navbar`, `Footer`, `robots.ts`, dan `sitemap.ts`.
+- **Tema & Warna**: Semua token warna, radius, dan variabel light/dark berada di satu file: `src/styles/tokens.css`. Ubah nilai variabel di `:root` dan `.dark` untuk mengganti tema di seluruh aplikasi.
 
 ## Menambah Komponen shadcn/ui
 
