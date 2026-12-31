@@ -1,4 +1,5 @@
 import { DataTableDemo } from "@/app/sandbox/_components/data-table-demo";
+import { FormDemo } from "@/app/sandbox/_components/form-demo";
 import { InteractiveDemos } from "@/app/sandbox/_components/interactive-demos";
 import { Typography } from "@/components/typography";
 import { Button } from "@/components/ui/button";
@@ -149,6 +150,13 @@ export default function SandboxPage() {
             />
           </div>
         </div>
+      </section>
+
+      <section id="form" className="scroll-mt-20 space-y-4">
+        <h2 className="text-xl font-semibold tracking-tight">
+          Form (React Hook Form + Zod)
+        </h2>
+        <FormDemo />
       </section>
 
       <section id="cards" className="scroll-mt-20 space-y-4">

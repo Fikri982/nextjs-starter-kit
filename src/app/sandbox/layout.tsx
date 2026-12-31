@@ -12,6 +12,7 @@ const sandboxItems: SidebarItem[] = [
   { href: "#typography", label: "Typography" },
   { href: "#buttons", label: "Buttons" },
   { href: "#inputs", label: "Inputs" },
+  { href: "#form", label: "Form (RHF + Zod)" },
   { href: "#cards", label: "Cards" },
   { href: "#table", label: "Table" },
   { href: "#overlays", label: "Overlays & Toast" },
