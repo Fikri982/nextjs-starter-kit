@@ -1,3 +1,4 @@
+import { DataTableDemo } from "@/app/sandbox/_components/data-table-demo";
 import { InteractiveDemos } from "@/app/sandbox/_components/interactive-demos";
 import { Typography } from "@/components/typography";
 import { Button } from "@/components/ui/button";
@@ -10,14 +11,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 const colorTokens = [
   { name: "background", swatch: "bg-background border" },
@@ -44,17 +37,6 @@ const typographySamples = [
   { variant: "bs", label: "bs — Body small text" },
   { variant: "c", label: "c — Caption text" },
 ] as const;
-
-const tableRows = [
-  { name: "Button", category: "Action", status: "Ready" },
-  { name: "Input", category: "Form", status: "Ready" },
-  { name: "Dialog", category: "Overlay", status: "Ready" },
-  { name: "Table", category: "Data Display", status: "Ready" },
-  { name: "Sonner", category: "Feedback", status: "Ready" },
-  { name: "Card", category: "Layout", status: "Ready" },
-  { name: "Dropdown Menu", category: "Overlay", status: "Ready" },
-  { name: "Sheet", category: "Overlay", status: "Ready" },
-];
 
 export default function SandboxPage() {
   return (
@@ -209,31 +191,10 @@ export default function SandboxPage() {
       </section>
 
       <section id="table" className="scroll-mt-20 space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight">Table</h2>
-        <div className="rounded-lg border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Komponen</TableHead>
-                <TableHead>Kategori</TableHead>
-                <TableHead className="text-right">Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {tableRows.map((row) => (
-                <TableRow key={row.name}>
-                  <TableCell className="font-medium">{row.name}</TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {row.category}
-                  </TableCell>
-                  <TableCell className="text-right font-mono text-xs">
-                    {row.status}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <h2 className="text-xl font-semibold tracking-tight">
+          Table &amp; Pagination
+        </h2>
+        <DataTableDemo />
       </section>
 
       <section id="overlays" className="scroll-mt-20 space-y-4">

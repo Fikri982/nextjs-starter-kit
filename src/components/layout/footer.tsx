@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { siteConfig } from "@/lib/site";
+
 export function Footer() {
   return (
     <footer className="border-t bg-background">
@@ -13,7 +15,7 @@ export function Footer() {
             Sandbox
           </Link>
           <a
-            href="https://nextjs.org/docs"
+            href={siteConfig.links.nextjsDocs}
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-foreground"
