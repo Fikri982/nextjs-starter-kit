@@ -130,6 +130,11 @@ Folder `src/components/ui` sudah dikecualikan dari Biome di `biome.json` agar ko
 - Hindari `console.log` di kode production (rule `noConsole: "warn"` di Biome).
 - Jalankan `bun run lint`, `bun run typecheck`, dan `bun run build` sebelum membuat Pull Request.
 
+## Dokumentasi Tambahan
+
+- [Panduan Setup & Arsitektur](docs/setup-guide.md) — keputusan teknis, alasan pemilihan tools, dan contoh pemakaian tiap fitur (`api.ts`, TanStack Query, DataTable v9, Form RHF + Zod).
+- [PRD Next.js Starter Template](docs/PRD%20Next.js%20Starter%20Template.md) — ruang lingkup dan kriteria selesai.
+
 ## Status v1.1
 
 Semua item utama v1.1 sudah tersedia (`.env.example` + Zod, contoh form React Hook Form + Zod, fetch wrapper `src/lib/api.ts`, TanStack Query, Husky + lint-staged + commitlint, dan GitHub Actions CI).
