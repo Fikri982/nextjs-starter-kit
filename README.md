@@ -7,7 +7,10 @@ Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**,
 - **Stack**: Next.js 16 (App Router, Cache Components, Partial Prefetching), React 19 (React Compiler), TypeScript `strict`, Bun.
 - **Tooling & DX**: Biome (lint, format, organize imports), `tsc --noEmit` untuk typecheck, dan konfigurasi `.vscode/` siap pakai.
 - **Design System**: Token warna, font (`Geist`), dan radius terpusat di `src/styles/tokens.css`, plus dark mode (`next-themes`).
-- **Komponen UI (shadcn/ui)**: `button`, `input`, `dialog`, `table`, `sonner`, `card`, `dropdown-menu`, `sheet`, dan `skeleton`.
+- **Komponen UI (shadcn/ui)**: `button`, `input`, `label`, `dialog`, `table`, `sonner`, `card`, `dropdown-menu`, `sheet`, dan `skeleton`.
+- **Form & Validasi**: Contoh form **React Hook Form + Zod v4** di `/sandbox`.
+- **Data Fetching & Env**: Fetch wrapper tipis (`src/lib/api.ts` dengan `ApiError`), **TanStack Query** (`src/lib/query-client.ts`), dan validasi env via Zod (`src/lib/env.ts` + `.env.example`).
+- **Quality Gate**: GitHub Actions CI (`.github/workflows/ci.yml`), Husky, lint-staged (Biome), dan commitlint (Conventional Commits).
 - **DataTable**: Komponen tabel reusable berbasis **TanStack Table v9** (`search` debounce, `sorting`, `rows per page`, `pagination`, loading skeleton, dan empty state) dengan fitur *tree-shakeable* di `src/components/table/features.ts`.
 - **Komponen Utilitas & Hook**: `Typography` (`src/components/typography.tsx`), `NextImage` (`src/components/next-image.tsx`), dan `useIsMobile` (`src/hooks/use-mobile.ts`).
 - **Layout, SEO & Sistem**: `Navbar`, `Footer`, `Sidebar` responsif, `ThemeToggle`, `siteConfig` (`src/lib/site.ts`), `robots.ts`, `sitemap.ts`, `GET /api/health`, `loading.tsx`, `error.tsx`, `global-error.tsx`, dan `not-found.tsx`.
@@ -67,7 +70,11 @@ Fondasi siap pakai untuk memulai project web baru dengan **Next.js App Router**,
 ## Struktur Folder
 
 ```text
+.github/workflows/      # GitHub Actions CI (lint, typecheck, build)
+.husky/                # Git hooks (pre-commit lint-staged, commit-msg commitlint)
 .vscode/               # Rekomendasi ekstensi & auto-format Biome
+.env.example           # Template environment variable
+commitlint.config.cjs  # Aturan Conventional Commits
 docs/                  # PRD dan dokumentasi internal repo
 src/
   app/
@@ -91,6 +98,9 @@ src/
   hooks/
     use-mobile.ts      # Hook deteksi breakpoint mobile (768px)
   lib/
+    api.ts             # Fetch wrapper + ApiError (base URL dari env)
+    env.ts             # Validasi environment variable (Zod v4)
+    query-client.ts    # Factory QueryClient (TanStack Query)
     site.ts            # Konfigurasi nama, deskripsi, URL, dan link situs
     utils.ts           # Utilitas cn()
   styles/
@@ -120,12 +130,9 @@ Folder `src/components/ui` sudah dikecualikan dari Biome di `biome.json` agar ko
 - Hindari `console.log` di kode production (rule `noConsole: "warn"` di Biome).
 - Jalankan `bun run lint`, `bun run typecheck`, dan `bun run build` sebelum membuat Pull Request.
 
-## Rencana v1.1
+## Status v1.1
 
-- Contoh form dengan React Hook Form dan Zod.
-- Fetch wrapper (dan TanStack Query bila dibutuhkan).
-- `.env.example` dengan validasi Zod.
-- Husky, lint-staged, commitlint, dan GitHub Actions CI.
+Semua item utama v1.1 sudah tersedia (`.env.example` + Zod, contoh form React Hook Form + Zod, fetch wrapper `src/lib/api.ts`, TanStack Query, Husky + lint-staged + commitlint, dan GitHub Actions CI).
 
 ## Lisensi
 
